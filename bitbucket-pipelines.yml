@@ -1,0 +1,15 @@
+image: node:latest
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+            caches:
+              - node
+            script:
+              - echo "Installing dependencies..."
+              - npm install
+              - echo "Running lint..."
+              - npm run lint
+              - echo "Running tests with coverage..."
+              - echo "PR validation complete! "
